@@ -38,7 +38,7 @@ function App() {
     setError("");
 
     // Backend health check
-    fetch("http://localhost:5000/")
+    fetch("https://revivepay-ai.onrender.com/")
       .then((response) => response.json())
       .then((data) => {
         setBackendMessage(data.message);
@@ -48,7 +48,7 @@ function App() {
       });
 
     // Recovery data
-    fetch("http://localhost:5000/api/recovery/batch")
+    fetch("https://revivepay-ai.onrender.com/api/recovery/batch")
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch recovery data");
@@ -85,7 +85,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/recovery/execute",
+        "https://revivepay-ai.onrender.com/api/recovery/execute",
         {
           method: "POST",
 
